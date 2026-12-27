@@ -4,13 +4,13 @@
    ================================================================== */
 
 :root {
-  --accent:    #a4482b;   /* terracotta: links, numbers, buttons, highlighted words */
-  --accent-dk: #83381f;   /* darker terracotta for hover states */
+  --accent:    #1e6b4e;   /* deep green: links, numbers, buttons, highlighted words */
+  --accent-dk: #16523b;   /* darker green for hover states */
   --ink:      #000000;
   --muted:    #000000;   /* secondary text: black, same as --ink */
-  --line:     #eadfd3;
+  --line:     #dde5de;
   --bg:       #ffffff;
-  --soft:     #faf6f1;   /* warm white bands: top banner, page headers, key numbers */
+  --soft:     #ffffff;   /* bands (top banner, page headers, key numbers): white, same as the page */
   --maxw:     1080px;
   --display:  "Source Serif 4", "EB Garamond", Georgia, "Times New Roman", serif;
   --sans:     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
