@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Vivek Tiwari</title>
+<meta name="description" content="Photographs from field visits, farmer surveys, and conference presentations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <span class="monogram">VT</span>
+      <span>
+        <span class="who">Vivek Tiwari</span><br>
+        <span class="role">PhD Scholar &middot; IIT Roorkee</span>
+      </span>
+    </a>
+    <nav class="site">
+      <a href="index.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="software.html">Software</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="journey.html">Journey</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="news.html">News</a>
+      <a class="nav-cta" href="assets/CV_Vivek_Tiwari.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="inner">
+    <p class="eyebrow">Vivek Tiwari</p>
+    <h1>Gallery</h1>
+    <p>Photographs from field visits, farmer surveys, and conference presentations.</p>
+  </div>
+</section>
+
+<main>
+
+  <!-- ===== HOW THE GALLERY WORKS =====
+       Each folder inside assets/gallery/ is one set of photographs:
+         assets/gallery/field-visits/     Field visits
+         assets/gallery/farmer-surveys/   Farmer surveys
+         assets/gallery/conferences/      Conferences and presentations
+       Upload photographs into a folder on github.com and they appear on this page by
+       themselves, in file-name order. Nothing on this page has to be edited.
+       A new folder inside assets/gallery/ becomes a new set, titled with the folder name.
+       The caption comes from the file name: 02_Soil-sampling-near-Galeta.jpg is shown as
+       "Soil sampling near Galeta". Camera names such as IMG_1234.jpg get no caption.
+       To change the title or the line of text of a set, edit the SETS list in the script below. -->
+
+  <div id="gallery" data-owner="vivek9t7" data-repo="vivek9t7.github.io" data-branch="main"
+       data-root="assets/gallery" aria-live="polite">
+    <p class="meta">Loading photographs&hellip;</p>
+  </div>
+
+  <noscript><p class="meta">The photographs on this page need JavaScript to be shown.</p></noscript>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
+  <button type="button" class="lb-close" aria-label="Close">Close</button>
+  <button type="button" class="lb-prev" aria-label="Previous photograph">&larr; Previous</button>
+  <button type="button" class="lb-next" aria-label="Next photograph">Next &rarr;</button>
+  <img src="" alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Sets shown first, in this order. Any other folder found in assets/gallery/ is added
+     after these, titled with its folder name. */
+  var SETS = [
+    { dir: "field-visits",   title: "Field visits",
+      text: "Field visits in the Hindon River Basin." },
+    { dir: "farmer-surveys", title: "Farmer surveys",
+      text: "Surveys and discussions with farmers in the Hindon River Basin." },
+    { dir: "conferences",    title: "Conferences and presentations",
+      text: "Conferences, workshops, and project meetings." }
+  ];
+
+  var box = document.getElementById("gallery");
+  var OWNER = box.getAttribute("data-owner");
+  var REPO = box.getAttribute("data-repo");
+  var BRANCH = box.getAttribute("data-branch");
+  var ROOT = box.getAttribute("data-root").replace(/\/+$/, "") + "/";
+  var IMAGE = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var CACHE_KEY = "gallery-files-v1";
+  var CACHE_MS = 5 * 60 * 1000;
+
+  function readCache() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (c && Date.now() - c.t < CACHE_MS && Array.isArray(c.paths)) { return c.paths; }
+    } catch (e) { /* storage unavailable: fetch again */ }
+    return null;
+  }
+
+  function writeCache(paths) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), paths: paths })); }
+    catch (e) { /* storage unavailable: nothing to do */ }
+  }
+
+  /* One request lists every file of the site; the page keeps those inside assets/gallery/. */
+  function listFiles() {
+    var cached = readCache();
+    if (cached) { return Promise.resolve(cached); }
+    var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/git/trees/" +
+              encodeURIComponent(BRANCH) + "?recursive=1";
+    return fetch(url, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function (r) {
+        if (!r.ok) { throw new Error("GitHub answered " + r.status); }
+        return r.json();
+      })
+      .then(function (data) {
+        var paths = (data.tree || [])
+          .filter(function (f) { return f.type === "blob" && f.path.indexOf(ROOT) === 0 && IMAGE.test(f.path); })
+          .map(function (f) { return f.path; });
+        writeCache(paths);
+        return paths;
+      });
+  }
+
+  /* "soil sampling" becomes "Soil sampling"; a first word with its own capitals, such as
+     "mHM", is left as typed. */
+  function sentence(s) {
+    var first = s.split(" ")[0];
+    return first === first.toLowerCase() ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
+  function niceTitle(dir) {
+    return sentence(dir.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim());
+  }
+
+  function caption(file) {
+    var s = file.replace(/\.[^.]+$/, "");
+    s = s.replace(/^\d{1,3}[\s._-]+/, "");
+    s = s.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!s || /^(img|dsc|dscn|dscf|pxl|mvimg|photo|image|picture|screenshot|whatsapp image)?[\s\d().at]*$/i.test(s)) {
+      return "";
+    }
+    return sentence(s);
+  }
+
+  function srcOf(path) {
+    return path.split("/").map(encodeURIComponent).join("/");
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text) { n.textContent = text; }
+    return n;
+  }
+
+  function message(text) {
+    box.textContent = "";
+    box.appendChild(el("p", "meta", text));
+  }
+
+  /* ---------- lightbox ---------- */
+
+  var lb = document.getElementById("lightbox");
+  var lbImg = lb.querySelector("img");
+  var lbCap = lb.querySelector(".lb-cap");
+  var shots = [];
+  var at = 0;
+  var opener = null;
+
+  function show(i, step) {
+    at = (i + shots.length) % shots.length;
+    for (var tries = 0; shots[at].gone && tries < shots.length; tries++) {
+      at = (at + (step || 1) + shots.length) % shots.length;
+    }
+    lbImg.src = shots[at].src;
+    lbImg.alt = shots[at].alt;
+    lbCap.textContent = shots[at].cap + (shots.length > 1 ? "  (" + (at + 1) + " of " + shots.length + ")" : "");
+  }
+
+  function openAt(i, from) {
+    opener = from;
+    show(i);
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-close").focus();
+  }
+
+  function closeBox() {
+    lb.hidden = true;
+    lbImg.src = "";
+    document.body.style.overflow = "";
+    if (opener) { opener.focus(); }
+  }
+
+  lb.querySelector(".lb-close").addEventListener("click", closeBox);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(at - 1, -1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(at + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) { closeBox(); } });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) { return; }
+    if (e.key === "Escape") { closeBox(); }
+    else if (e.key === "ArrowLeft") { show(at - 1, -1); }
+    else if (e.key === "ArrowRight") { show(at + 1); }
+  });
+
+  /* ---------- page ---------- */
+
+  function build(paths) {
+    var groups = {};
+    paths.forEach(function (p) {
+      var rest = p.slice(ROOT.length).split("/");
+      if (rest.length < 2) { return; }            /* a file directly in assets/gallery/ */
+      (groups[rest[0]] = groups[rest[0]] || []).push(p);
+    });
+
+    var known = SETS.map(function (s) { return s.dir; });
+    var order = SETS.slice();
+    Object.keys(groups).sort().forEach(function (dir) {
+      if (known.indexOf(dir) === -1) { order.push({ dir: dir, title: niceTitle(dir), text: "" }); }
+    });
+
+    box.textContent = "";
+    shots = [];
+    order.forEach(function (set) {
+      var files = (groups[set.dir] || []).slice().sort(function (a, b) {
+        return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+      });
+      if (!files.length) { return; }
+
+      var section = el("section", "gallery-set");
+      section.appendChild(el("h2", "", set.title));
+      var count = files.length + (files.length === 1 ? " photograph" : " photographs");
+      section.appendChild(el("p", "meta", (set.text ? set.text + " " : "") + count + "."));
+      var grid = el("div", "gallery-grid");
+
+      files.forEach(function (p) {
+        var name = p.split("/").pop();
+        var cap = caption(name);
+        var alt = cap || (set.title + " photograph");
+        var index = shots.length;
+        shots.push({ src: srcOf(p), alt: alt, cap: cap || set.title });
+
+        var fig = el("figure", "gallery-item");
+        var btn = el("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Enlarge: " + alt);
+        var img = el("img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.src = srcOf(p);
+        img.alt = alt;
+        img.addEventListener("error", function () { shots[index].gone = true; fig.remove(); });
+        btn.appendChild(img);
+        btn.addEventListener("click", function () { openAt(index, btn); });
+        fig.appendChild(btn);
+        if (cap) { fig.appendChild(el("figcaption", "", cap)); }
+        grid.appendChild(fig);
+      });
+
+      section.appendChild(grid);
+      box.appendChild(section);
+    });
+
+    if (!shots.length) { message("Photographs will be added here soon."); }
+  }
+
+  listFiles().then(build).catch(function () {
+    message("The photographs could not be loaded just now. Please try again in a few minutes.");
+  });
+})();
+</script>
+
+<footer class="site">
+  <div class="inner">
+    <div>
+      <h4>Contact</h4>
+      <p><a href="mailto:vivek_t@wr.iitr.ac.in">vivek_t@wr.iitr.ac.in</a></p>
+      <p>Department of Water Resources Development<br>and Management, IIT Roorkee</p>
+      <p>Roorkee 247667, Uttarakhand, India</p>
+    </div>
+    <div>
+      <h4>Profiles</h4>
+      <p><a href="https://scholar.google.com/citations?user=KB-_3UAAAAAJ&amp;hl=en">Google Scholar</a></p>
+      <p><a href="https://orcid.org/0009-0003-9405-7728">ORCID 0009-0003-9405-7728</a></p>
+      <p><a href="https://github.com/vivek9t7">GitHub</a></p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <p><a href="research.html">Research</a> &middot; <a href="publications.html">Publications</a></p>
+      <p><a href="software.html">Software &amp; Data</a> &middot; <a href="teaching.html">Teaching</a></p>
+      <p><a href="journey.html">Academic journey</a> &middot; <a href="gallery.html">Gallery</a></p>
+      <p><a href="news.html">News</a> &middot; <a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
+    </div>
+    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated December 2026.
+    Agricultural nitrogen &middot; groundwater nitrate &middot; process-based modelling.</p>
+  </div>
+</footer>
+
+</body>
+</html>

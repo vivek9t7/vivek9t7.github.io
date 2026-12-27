@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research — Vivek Tiwari</title>
-<meta name="description" content="Research on agricultural nitrogen cycling, groundwater nitrate, and coupled SWAT+ / gwflow modelling of the Hindon River Basin.">
+<meta name="description" content="Research on agricultural nitrogen cycling, nitrogen legacy and time lags, groundwater nitrate, and coupled SWAT+ / gwflow modelling of the Hindon River Basin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+
 <header class="site">
   <div class="bar">
     <a class="brand" href="index.html">
@@ -27,56 +28,64 @@
       <a href="software.html">Software</a>
       <a href="teaching.html">Teaching</a>
       <a href="journey.html">Journey</a>
+      <a href="gallery.html">Gallery</a>
       <a href="news.html">News</a>
       <a class="nav-cta" href="assets/CV_Vivek_Tiwari.pdf">CV</a>
     </nav>
   </div>
 </header>
+
 <section class="page-head">
   <div class="inner">
     <p class="eyebrow">Vivek Tiwari</p>
     <h1>Research</h1>
-    <p>Agricultural nitrogen cycling, groundwater nitrate, and coupled surface water–groundwater modelling in the Indo-Gangetic Plain.</p>
+    <p>Agricultural nitrogen cycling, nitrogen legacy and time lags, groundwater nitrate, and process-based modelling in the Indo-Gangetic Plain.</p>
   </div>
 </section>
 
 <main>
-  <p class="lede">My work quantifies the fate of nitrogen applied to intensively irrigated cropland
-  in the Indo-Gangetic Plain, and evaluates management practices that reduce nitrate accumulation in
-  groundwater while maintaining crop production.</p>
+  <p class="lede">I work with process-based models to trace the fate of agricultural nitrogen in
+  soil, water and the atmosphere, and to evaluate management practices that reduce nitrate
+  accumulation in groundwater while maintaining crop production.</p>
 
   <div class="cards">
     <div class="card">
       <p class="kicker">Theme 01</p>
       <h3>Nitrogen redistribution</h3>
-      <p>Long-term budget across soil, crop, groundwater, and atmospheric compartments.</p>
+      <p>Long-term budget across crop, soil, groundwater, and the atmosphere.</p>
     </div>
     <div class="card">
       <p class="kicker">Theme 02</p>
+      <h3>Time lags and nitrogen legacy</h3>
+      <p>Unsaturated-zone time lags and the legacy of soil nitrogen in the groundwater response.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Theme 03</p>
       <h3>Coupled SW&ndash;GW modelling</h3>
       <p>SWAT+ coupled to gwflow, tracking leached nitrate through the aquifer.</p>
     </div>
     <div class="card">
-      <p class="kicker">Theme 03</p>
-      <h3>Management practice evaluation</h3>
-      <p>Tillage and nutrient scenarios assessed on leaching, carbon, emissions, and yield.</p>
-    </div>
-    <div class="card">
       <p class="kicker">Theme 04</p>
-      <h3>Water quality records</h3>
-      <p>Compilation and quality control of long-term nitrate and stream chemistry data.</p>
+      <h3>Management practice evaluation</h3>
+      <p>Ten management scenarios projected to 2100.</p>
     </div>
   </div>
 
-  <h2>Nitrogen redistribution in an intensively irrigated basin</h2>
+  <h2>Nitrogen redistribution in an intensively fertilized basin</h2>
 
-  <p>Decades of fertiliser application in the Indo-Gangetic Plain have moved large quantities of
+  <p>Decades of fertilizer application in the Indo-Gangetic Plain have moved large quantities of
   reactive nitrogen into soil organic matter, the unsaturated zone, the aquifer, and the atmosphere.
   Because transport through the subsurface is slow, the concentrations observed in groundwater today
   reflect management applied over preceding decades, and the response to any change in management is
   correspondingly delayed. My doctoral research constructs a long-term nitrogen budget across the
-  soil, crop, groundwater, and atmospheric compartments of the Hindon River Basin in order to
-  resolve where applied nitrogen accumulates and on what timescale it is released.</p>
+  crop, soil, groundwater, and atmospheric compartments of the Hindon River Basin. The budget
+  quantifies how management practices redistribute nitrogen among crop uptake, soil organic
+  nitrogen, groundwater and gaseous emissions over decades, and separates pathway transfers and
+  delayed losses from sustained mitigation.</p>
+
+  <p class="meta">Manuscript under review at <em>Soil &amp; Tillage Research</em>: Soil,
+  groundwater, or atmosphere? Long-term nitrogen redistribution under alternative agricultural
+  management.</p>
 
   <figure class="figure">
     <img src="assets/study-area.png" alt="Map of the Hindon River Basin study area">
@@ -86,23 +95,37 @@
     dominated by sugarcane and wheat.</figcaption>
   </figure>
 
+  <h2>Time lags and the legacy of soil nitrogen</h2>
+
+  <p>A second line of work examines how time lags of nitrate in the unsaturated zone and the
+  biogeochemical legacy of soil nitrogen shape the response of groundwater nitrate to
+  mitigation.</p>
+
+  <p class="meta">Manuscript in preparation: Time lags and mitigation costs of groundwater nitrate
+  in an intensively fertilized basin.</p>
+
   <h2>Coupled surface water and groundwater modelling</h2>
 
-  <p>The basin is represented in a coupled SWAT+ and gwflow model, discretised into hydrological
-  response units. The model simulates water, nitrogen, and carbon
-  dynamics under the rice&ndash;wheat and sugarcane rotations that dominate the basin. Coupling the
-  catchment model to a gridded groundwater flow component allows nitrate leached below the root zone
-  to be tracked through the aquifer rather than treated as a terminal loss, which is a prerequisite
-  for interpreting observed groundwater nitrate records.</p>
+  <p>The basin is represented in a modified SWAT+ model that couples surface water, groundwater
+  (gwflow) and soil biogeochemistry. The model simulates water, nitrogen, and carbon dynamics under
+  the rice&ndash;wheat and sugarcane rotations that dominate the basin. Coupling the catchment model
+  to a gridded groundwater flow component allows nitrate leached below the root zone to be tracked
+  through the aquifer rather than treated as a terminal loss, which is a prerequisite for
+  interpreting observed groundwater nitrate records.</p>
+
+  <p>Streamflow and groundwater nitrate are calibrated jointly against long-term gauge records
+  (1980&ndash;2024) with the DDS algorithm, run in parallel with MPI on the PARAM Ganga
+  high-performance computing facility at IIT Roorkee.</p>
 
   <h2>Evaluation of best management practices</h2>
 
-  <p>Management alternatives are assessed through a factorial set of scenarios combining tillage and
-  nutrient management options. Each scenario is evaluated on multiple criteria — nitrate leaching,
-  in-stream loads, soil organic carbon, greenhouse gas emissions, and crop yield — because practices
-  that reduce one loss pathway frequently increase another. The purpose of the analysis is to
-  identify practices for which nitrate mitigation is achieved without a yield penalty, and to state
-  explicitly the trade-offs where such a penalty exists.</p>
+  <p>Management alternatives are assessed through ten best management practice scenarios spanning
+  residue retention, manure substitution, drip fertigation and conservation tillage, projected to
+  2100. Each scenario is evaluated on multiple criteria — nitrate leaching, in-stream loads, soil
+  organic carbon, greenhouse gas emissions, and crop yield — because practices that reduce one loss
+  pathway frequently increase another. The purpose of the analysis is to identify practices for
+  which nitrate mitigation is achieved without a yield penalty, and to state explicitly the
+  trade-offs where such a penalty exists.</p>
 
   <h2>Water quality data compilation</h2>
 
@@ -116,17 +139,18 @@
   <ul>
     <li><strong>Land use conversion from corn to switchgrass.</strong> A parallel modelling study on
     the water quality and bioenergy implications of converting corn cropland to switchgrass.</li>
-    <li><strong>Machine learning for groundwater level prediction.</strong> Master's-level work
+    <li><strong>Machine learning for groundwater level prediction.</strong> Master's thesis work
     applying machine learning methods to groundwater level forecasting, published at CONIT 2023.</li>
-    <li><strong>Rural water distribution design.</strong> Design of rural water distribution networks
-    for 70 villages under the Jal Jeevan Mission, Government of India.</li>
+    <li><strong>Rural water distribution design.</strong> Survey and design of rural water
+    distribution networks across 70 villages under the Jal Jeevan Mission, Government of India, as
+    Design Engineer at Vikas Associates.</li>
   </ul>
 
   <h2>Project affiliation</h2>
 
   <div class="box">
     <p><strong>HIROS</strong> — Hindon Root Sensing: River Rejuvenation through Scalable Water and
-    Solute Balance Modeling and Informed Farmers Action. An India&ndash;Netherlands collaborative
+    Solute Balance Modeling and Informed Farmers Action. An Indo-Dutch collaborative
     project under the Clean Ganga Mission, with partners including Wageningen University &amp;
     Research, TU Delft, and ICAR-CSSRI Karnal.</p>
   </div>
@@ -150,11 +174,11 @@
       <h4>Pages</h4>
       <p><a href="research.html">Research</a> &middot; <a href="publications.html">Publications</a></p>
       <p><a href="software.html">Software &amp; Data</a> &middot; <a href="teaching.html">Teaching</a></p>
-      <p><a href="journey.html">Academic journey</a> &middot; <a href="news.html">News</a></p>
-      <p><a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
+      <p><a href="journey.html">Academic journey</a> &middot; <a href="gallery.html">Gallery</a></p>
+      <p><a href="news.html">News</a> &middot; <a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
     </div>
-    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated September 2026.
-    Eco-hydrological modelling &middot; agricultural nitrogen &middot; groundwater nitrate.</p>
+    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated December 2026.
+    Agricultural nitrogen &middot; groundwater nitrate &middot; process-based modelling.</p>
   </div>
 </footer>
 

@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+
 <header class="site">
   <div class="bar">
     <a class="brand" href="index.html">
@@ -27,11 +28,13 @@
       <a href="software.html" aria-current="page">Software</a>
       <a href="teaching.html">Teaching</a>
       <a href="journey.html">Journey</a>
+      <a href="gallery.html">Gallery</a>
       <a href="news.html">News</a>
       <a class="nav-cta" href="assets/CV_Vivek_Tiwari.pdf">CV</a>
     </nav>
   </div>
 </header>
+
 <section class="page-head">
   <div class="inner">
     <p class="eyebrow">Vivek Tiwari</p>
@@ -46,11 +49,17 @@
   <h2>Model development and builds</h2>
 
   <ul>
+    <li><strong>SWAT+ source-code development.</strong> Model development in SWAT+ at source-code
+    level: gwflow groundwater coupling, CENTURY carbon&ndash;nitrogen routines, and nitrous oxide
+    emission routines.</li>
     <li><strong>SWAT+ source-code builds.</strong> Compilation of the SWAT+ source code
     (version 62.3) into executables for Windows and Linux using Intel Fortran compilers and the
-    Ninja build system, including source-level modification for research use.</li>
+    Ninja build system.</li>
     <li><strong>SWAT+ / gwflow coupling.</strong> Configuration and application of the coupled
     surface water&ndash;groundwater implementation for the Hindon River Basin.</li>
+    <li><strong>Parallel calibration.</strong> Joint multi-objective calibration of streamflow and
+    groundwater nitrate with the DDS algorithm, run in parallel with MPI on the PARAM Ganga
+    supercomputer.</li>
     <li><strong>Reproducible Python workflows.</strong> Scenario automation, model output
     extraction, and multi-criteria evaluation of management alternatives.</li>
   </ul>
@@ -85,21 +94,28 @@
     </thead>
     <tbody>
       <tr>
-        <td>Hydrological and water quality modelling</td>
-        <td>SWAT, SWAT+ (including gwflow coupling and source-code modification), MODFLOW, DSSAT,
-        HEC-HMS, HEC-RAS, TUFLOW, EPANET</td>
+        <td>Process-based models</td>
+        <td>SWAT, SWAT+, MODFLOW, DSSAT, CENTURY; model development in SWAT+ at source-code level
+        (gwflow groundwater coupling, CENTURY carbon&ndash;nitrogen routines, nitrous oxide emission
+        routines)</td>
       </tr>
       <tr>
-        <td>Programming and analysis</td>
-        <td>Python, R, LaTeX, Power BI</td>
+        <td>Calibration and uncertainty analysis</td>
+        <td>DDS and spotpy, multi-objective and multi-site calibration, scenario-based uncertainty
+        analysis</td>
+      </tr>
+      <tr>
+        <td>High-performance computing</td>
+        <td>MPI-parallel model calibration on the PARAM Ganga supercomputer (National Supercomputing
+        Mission facility at IIT Roorkee)</td>
+      </tr>
+      <tr>
+        <td>Programming</td>
+        <td>Python, MATLAB, Fortran</td>
       </tr>
       <tr>
         <td>Remote sensing and GIS</td>
         <td>Google Earth Engine, ArcGIS, QGIS, ERDAS Imagine</td>
-      </tr>
-      <tr>
-        <td>Other</td>
-        <td>AutoCAD, WaterGEMS</td>
       </tr>
     </tbody>
   </table>
@@ -124,11 +140,11 @@
       <h4>Pages</h4>
       <p><a href="research.html">Research</a> &middot; <a href="publications.html">Publications</a></p>
       <p><a href="software.html">Software &amp; Data</a> &middot; <a href="teaching.html">Teaching</a></p>
-      <p><a href="journey.html">Academic journey</a> &middot; <a href="news.html">News</a></p>
-      <p><a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
+      <p><a href="journey.html">Academic journey</a> &middot; <a href="gallery.html">Gallery</a></p>
+      <p><a href="news.html">News</a> &middot; <a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
     </div>
-    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated September 2026.
-    Eco-hydrological modelling &middot; agricultural nitrogen &middot; groundwater nitrate.</p>
+    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated December 2026.
+    Agricultural nitrogen &middot; groundwater nitrate &middot; process-based modelling.</p>
   </div>
 </footer>
 
