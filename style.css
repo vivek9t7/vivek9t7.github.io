@@ -1,5 +1,5 @@
 /* ==================================================================
-   Vivek Tiwari — personal academic website
+   Vivek Tiwari: personal academic website
    One stylesheet for every page. All colours are set in :root below.
    ================================================================== */
 
@@ -11,8 +11,8 @@
   --blue-lt:  #6fb1e8;
   --teal:     #2f9c8f;   /* secondary accent, used sparingly */
   --warm:     #c95c3c;   /* call-to-action button */
-  --ink:      #1b2430;
-  --muted:    #5b6775;
+  --ink:      #000000;
+  --muted:    #000000;   /* secondary text: black, same as --ink */
   --line:     #e3e8ed;
   --bg:       #ffffff;
   --soft:     #f4f7fa;
@@ -86,7 +86,7 @@ nav.site a.nav-cta:hover { background: var(--navy-900); color: #fff; }
     linear-gradient(105deg, rgba(11,28,50,0.94) 0%, rgba(11,28,50,0.80) 55%, rgba(17,39,63,0.72) 100%),
     url("assets/hero.jpg");
   background-size: cover; background-position: center;
-  color: #eef3f8;
+  color: #fff;
 }
 
 .hero .inner {
@@ -109,10 +109,10 @@ nav.site a.nav-cta:hover { background: var(--navy-900); color: #fff; }
 }
 .hero h1 em { font-style: normal; color: var(--blue-lt); }
 
-.hero .lead { font-size: 1.06rem; color: #cdd9e5; max-width: 34em; margin: 0 0 1.6rem; }
+.hero .lead { font-size: 1.06rem; color: #fff; max-width: 34em; margin: 0 0 1.6rem; }
 
 .hero .who-line { font-family: var(--display); font-size: 1.08rem; color: #fff; margin: 0 0 0.15rem; }
-.hero .where-line { font-size: 0.85rem; color: #a9bccd; margin: 0 0 1.4rem; }
+.hero .where-line { font-size: 0.85rem; color: #fff; margin: 0 0 1.4rem; }
 
 .hero .portrait { flex: 0 0 250px; }
 .hero .portrait img {
@@ -123,7 +123,7 @@ nav.site a.nav-cta:hover { background: var(--navy-900); color: #fff; }
 
 .profile-links { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 1.5rem; }
 .profile-links a {
-  color: #b9cadb; text-decoration: none; font-size: 0.78rem;
+  color: #fff; text-decoration: none; font-size: 0.78rem;
   letter-spacing: 0.09em; text-transform: uppercase;
   border-bottom: 1px solid rgba(185,202,219,0.35); padding-bottom: 2px;
 }
@@ -173,7 +173,7 @@ nav.site a.nav-cta:hover { background: var(--navy-900); color: #fff; }
 }
 .page-head .inner { max-width: var(--maxw); margin: 0 auto; padding: 2.6rem 1.25rem; }
 .page-head h1 { font-family: var(--display); font-weight: 500; font-size: 2.15rem; margin: 0.2rem 0 0; }
-.page-head p { margin: 0.5rem 0 0; color: #b6c7d7; max-width: 46em; font-size: 0.97rem; }
+.page-head p { margin: 0.5rem 0 0; color: #fff; max-width: 46em; font-size: 0.97rem; }
 
 /* ---------------- layout and sections ---------------- */
 
@@ -314,31 +314,31 @@ th {
 
 /* ---------------- contact band ---------------- */
 
-.cta-band { background: var(--navy-900); color: #e7eef5; margin-top: 3.5rem; }
+.cta-band { background: var(--navy-900); color: #fff; margin-top: 3.5rem; }
 .cta-band .inner {
   max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.25rem;
   display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;
 }
 .cta-band h2 { font-family: var(--display); color: #fff; margin: 0 0 0.5rem; font-size: 1.8rem; }
-.cta-band p { margin: 0; color: #b6c7d7; max-width: 34em; }
+.cta-band p { margin: 0; color: #fff; max-width: 34em; }
 
 /* ---------------- footer ---------------- */
 
-footer.site { background: var(--navy-800); color: #b9c8d6; font-size: 0.88rem; }
+footer.site { background: var(--navy-800); color: #fff; font-size: 0.88rem; }
 footer.site .inner {
   max-width: var(--maxw); margin: 0 auto; padding: 2.4rem 1.25rem 2.6rem;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.8rem;
 }
 footer.site h4 {
   font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase;
-  color: #7f95a9; margin: 0 0 0.7rem; font-weight: 600;
+  color: #fff; margin: 0 0 0.7rem; font-weight: 600;
 }
-footer.site a { color: #dce7f0; text-decoration: none; }
+footer.site a { color: #fff; text-decoration: none; }
 footer.site a:hover { color: #fff; text-decoration: underline; }
 footer.site p { margin: 0 0 0.4rem; }
 footer.site .colophon {
   grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.12);
-  padding-top: 1.1rem; font-size: 0.8rem; color: #8ba0b3;
+  padding-top: 1.1rem; font-size: 0.8rem; color: #fff;
 }
 
 /* ---------------- gallery ---------------- */
@@ -378,7 +378,7 @@ footer.site .colophon {
   object-fit: contain; border-radius: 6px;
 }
 .lightbox .lb-cap {
-  color: #dce7f0; font-size: 0.92rem; margin: 0.8rem 0 0;
+  color: #fff; font-size: 0.92rem; margin: 0.8rem 0 0;
   text-align: center; max-width: 60em;
 }
 .lightbox button {
