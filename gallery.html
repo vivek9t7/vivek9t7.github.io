@@ -36,7 +36,6 @@
 
 <section class="page-head">
   <div class="inner">
-    <p class="eyebrow">Vivek Tiwari</p>
     <h1>Gallery</h1>
     <p>Photographs from field visits, farmer surveys, and conference presentations.</p>
   </div>
@@ -238,8 +237,7 @@
 
       var section = el("section", "gallery-set");
       section.appendChild(el("h2", "", set.title));
-      var count = files.length + (files.length === 1 ? " photograph" : " photographs");
-      section.appendChild(el("p", "meta", (set.text ? set.text + " " : "") + count + "."));
+      if (set.text) { section.appendChild(el("p", "meta", set.text)); }
       var grid = el("div", "gallery-grid");
 
       files.forEach(function (p) {
@@ -296,12 +294,11 @@
     <div>
       <h4>Pages</h4>
       <p><a href="research.html">Research</a> &middot; <a href="publications.html">Publications</a></p>
-      <p><a href="software.html">Software &amp; Data</a> &middot; <a href="teaching.html">Teaching</a></p>
+      <p><a href="software.html">Software</a> &middot; <a href="teaching.html">Teaching</a></p>
       <p><a href="journey.html">Academic journey</a> &middot; <a href="gallery.html">Gallery</a></p>
       <p><a href="news.html">News</a> &middot; <a href="assets/CV_Vivek_Tiwari.pdf">Curriculum vitae (PDF)</a></p>
     </div>
-    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated December 2026.
-    Agricultural nitrogen &middot; groundwater nitrate &middot; process-based modelling.</p>
+    <p class="colophon">&copy; 2026 Vivek Tiwari &middot; IIT Roorkee &middot; Last updated December 2026.</p>
   </div>
 </footer>
 
